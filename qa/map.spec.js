@@ -1,0 +1,17 @@
+import {test,expect} from '@playwright/test'
+for(const width of [1280,390])test('map and recommendations '+width,async({page:p})=>{
+ await p.setViewportSize({width,height:width===390?844:800})
+ await p.goto('/?view=map')
+ await expect(p.locator('.leaflet-tile-loaded').first()).toBeVisible({timeout:12000})
+ await p.waitForTimeout(700)
+ await p.screenshot({path:'screens/map-'+width+'.png'})
+ if(width===390)await p.getByLabel('메뉴',{exact:true}).click()
+ await p.getByText('카페',{exact:true}).click()
+ await expect(p.locator('#panel article').first()).toBeVisible()
+ await p.locator('#panel article').first().getByText('저장',{exact:true}).click()
+ await p.getByText('저장장소',{exact:true}).click()
+ await expect(p.locator('#panel article')).toHaveCount(1)
+ await p.locator('#panel article').first().getByText('길찾기',{exact:true}).click()
+ await p.getByText('대중교통',{exact:true}).click()
+ await expect(p.locator('#panel a[href*="travelmode=transit"]')).toBeVisible()
+})

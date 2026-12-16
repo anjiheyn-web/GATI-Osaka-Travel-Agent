@@ -1,0 +1,213 @@
+/* Shared home dialogs. Other dialogs keep the map layout. */
+dialog:has(.onboarding-form) {
+  width: min(420px, calc(100vw - 38px));
+  border-radius: 18px;
+  padding: 22px;
+}
+dialog:has(.onboarding-form)::backdrop {
+  background: #0007;
+}
+dialog:has(.onboarding-form) .heading h2 {
+  font-size: 20px;
+  letter-spacing: 0;
+}
+dialog:has(.onboarding-form) .heading button {
+  border: var(--line);
+  border-radius: 10px;
+  width: 42px;
+  min-height: 42px;
+}
+.onboarding-form {
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.onboarding-form footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+.onboarding-form footer button {
+  font-size: 16px;
+  border-radius: 10px;
+}
+.onboarding-form footer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.onboard-profile input:not([type='checkbox']),
+.onboard-profile select {
+  font-size: 14px;
+  background: white;
+  border-radius: 10px;
+  height: 44px;
+}
+.onboard-profile details {
+  font-size: 13px;
+}
+.onboard-profile summary {
+  cursor: pointer;
+  color: #505050;
+}
+.onboard-profile details label {
+  margin-top: 8px;
+}
+.onboard-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.onboard-month button {
+  font-size: 16px;
+  min-height: 31px;
+  width: 31px;
+  border-radius: 9px;
+  border: var(--line);
+  padding: 0;
+}
+.onboard-week,
+.onboard-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+.onboard-days {
+  margin-top: -5px;
+}
+.onboard-days button {
+  padding: 0;
+  min-height: 42px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13px;
+}
+.onboard-days button:hover {
+  border-color: #999;
+}
+.onboard-days [aria-pressed='true'] {
+  background: var(--soft);
+}
+.onboard-days .edge {
+  background: #111;
+  color: white;
+  font-weight: 700;
+}
+.onboard-manual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.onboard-manual label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  color: #505050;
+  font-size: 12px;
+  min-width: 0;
+}
+.onboard-manual input[type='date'] {
+  background: white;
+  padding: 4px;
+  margin: 0;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.onboard-file {
+  border: 1px dashed #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 44px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.onboard-file input[type='file'] {
+  opacity: 0;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+}
+.onboard-file:focus-within,
+.onboard-file.over {
+  border: 1px dashed #111;
+  background: var(--soft);
+}
+.onboard-file span {
+  pointer-events: none;
+}
+.onboard-file:not(.over) .drop-hint,
+.onboard-file.over .choose-file {
+  display: none;
+}
+.onboard-photo #analysis:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  body:not(.explore) header {
+    height: 63px;
+  }
+  body:not(.explore) .brand {
+    font-size: 28px;
+    gap: 14px;
+  }
+  body:not(.explore) .brand small {
+    font-size: 12px;
+  }
+  #home {
+    padding: 0 20px 18px;
+    margin: 12px auto 0;
+    gap: 11px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #home .hero {
+    min-height: 170px;
+    padding: 20px 26px 20px 21px;
+    font-size: 15px;
+  }
+  #home h1 {
+    font-size: clamp(23px, 6.7vw, 28px);
+    letter-spacing: -1px;
+  }
+  #home .row,
+  #home .pair button {
+    padding: 10px 18px;
+    font-size: 16px;
+  }
+  #home .row div {
+    overflow-wrap: anywhere;
+  }
+  dialog:has(.onboarding-form) {
+    padding: 14px;
+  }
+}
+@media (max-width: 379px) {
+  .onboard-manual label {
+    display: block;
+  }
+  .onboard-manual input[type='date'] {
+    display: block;
+  }
+  #home .hero {
+    padding: 15px;
+    font-size: 13px;
+  }
+  #home .row,
+  #home .pair button {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  body:not(.explore) .brand {
+    gap: 5px;
+  }
+}
+@media (max-height: 700px) {
+  .onboard-days button {
+    min-height: 36px;
+  }
+}

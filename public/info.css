@@ -1,0 +1,113 @@
+dialog:has(.info-guide) {
+  width: min(540px, 90vw);
+  padding: 16px;
+  border: var(--line);
+  border-radius: 17px;
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+}
+dialog:has(.info-guide)::backdrop {
+  background: #0007;
+}
+dialog:has(.info-guide) .heading {
+  position: sticky;
+  top: -16px;
+  background: white;
+  padding: 16px 0 10px;
+  margin: -16px 0 0;
+  z-index: 1;
+}
+dialog:has(.info-guide) .heading h2 {
+  font-size: 19px;
+  letter-spacing: -0.25px;
+}
+dialog:has(.info-guide) .heading button {
+  min-height: 41px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.info-guide {
+  display: grid;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.info-guide section {
+  display: grid;
+  gap: 7px;
+}
+.info-guide section[hidden] {
+  display: none;
+}
+.info-guide h3 {
+  font-weight: 600;
+  margin: 0;
+  font-size: 15px;
+}
+.info-guide details {
+  border: var(--line);
+  border-radius: 12px;
+}
+.info-guide summary {
+  cursor: pointer;
+  padding: 11px;
+  font-weight: 550;
+}
+.info-guide details[open] {
+  padding-bottom: 12px;
+}
+.info-guide p {
+  margin: 0 13px;
+  white-space: pre-line;
+}
+.info-guide details a {
+  margin: 7px 13px 0;
+  display: inline-block;
+}
+.info-booking {
+  display: flex;
+  gap: 7px;
+}
+.info-booking a,
+.info-phone a {
+  background: var(--soft);
+  padding: 7px 9px;
+  border-radius: 9px;
+}
+.info-phone a {
+  padding: 12px 10px;
+  font-weight: 600;
+}
+.info-guide button {
+  min-height: 42px;
+  padding: 8px;
+}
+.info-official {
+  border-top: var(--line);
+  padding-top: 10px;
+  margin-top: 7px;
+}
+.info-official a {
+  padding: 3px 0;
+}
+.info-guide a:hover {
+  text-decoration-thickness: 2px;
+}
+.info-settings {
+  border-top: var(--line);
+  padding-top: 10px;
+}
+@media (max-width: 390px) {
+  .info-guide {
+    font-size: 13px;
+  }
+  .info-guide .info-booking a {
+    flex: 1;
+  }
+  .info-guide button {
+    font-size: 13px;
+  }
+}

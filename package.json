@@ -1,0 +1,31 @@
+{
+  "name": "osaka-guide-agent",
+  "version": "1.0.0",
+  "description": "오사카 여행자를 위한 한국어 장소 추천, 길찾기, 일정 관리 및 AI 채팅",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "node server.js",
+    "qa": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anjiheyn-web/GATI-Osaka-Travel-Agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/anjiheyn-web/GATI-Osaka-Travel-Agent/issues"
+  },
+  "homepage": "https://github.com/anjiheyn-web/GATI-Osaka-Travel-Agent#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "prettier": "^3.10.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^5.3.2",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "lucide": "^1.91.0"
+  }
+}

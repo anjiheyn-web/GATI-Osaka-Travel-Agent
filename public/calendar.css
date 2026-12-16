@@ -1,0 +1,113 @@
+.trip-heading,
+.trip-meta,
+.trip-controls,
+.trip-month-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.trip-heading {
+  min-height: 60px;
+  margin-bottom: 8px;
+}
+#panel .trip-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+.trip-heading img {
+  width: 46px;
+  height: 46px;
+}
+.trip-intro {
+  padding-left: 2px;
+  color: #555;
+  font-size: 14px;
+}
+.trip-intro button,
+.trip-meta button {
+  padding: 9px 14px;
+  min-height: 41px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.trip-meta {
+  margin-bottom: 10px;
+}
+.trip-meta button {
+  white-space: nowrap;
+}
+.trip-controls {
+  justify-content: flex-start;
+}
+.trip-calendar summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 18px 0 12px;
+}
+.trip-month {
+  padding-top: 18px;
+}
+.trip-month-heading button {
+  border: var(--line);
+  border-radius: 10px;
+  min-height: 31px;
+  width: 31px;
+  padding: 0;
+  font-size: 16px;
+}
+.trip-month-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+}
+.trip-month-grid button {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 12px;
+  color: #111;
+}
+.trip-month-grid button[aria-pressed='true'] {
+  border-color: #171717;
+  background: #ededed;
+  font-weight: 700;
+}
+.trip-month-grid .has-events::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #171717;
+}
+.trip-month button:disabled {
+  cursor: default;
+  color: #aaa;
+}
+.trip-day {
+  margin-top: 15px;
+  padding: 10px 12px;
+  border: var(--line);
+  border-radius: 16px;
+  min-height: 52px;
+}
+.trip-day article {
+  margin-top: 8px;
+  padding: 4px 0;
+}
+.trip-day article div {
+  margin: 6px 0 0 -2px;
+}
+#panel .trip-day > small {
+  margin: 6px 0 0;
+}

@@ -1,0 +1,352 @@
+.canvas {
+  container-type: inline-size;
+  min-width: 0;
+}
+@container (max-width: 530px) {
+  #clock {
+    top: 64px;
+    right: 12px;
+  }
+  .tools button {
+    padding-inline: 9px;
+  }
+  #origin {
+    max-width: calc(100% - 120px);
+  }
+}
+#workspace {
+  position: relative;
+}
+#ask input {
+  font-weight: 400;
+}
+nav button[data-do='closeMenu'] {
+  display: none;
+  flex: 0 0 44px;
+  border-radius: 10px;
+}
+#panel h2 {
+  line-height: 1.3;
+  margin: 4px 0 10px;
+}
+#panel:has(#route) h2 {
+  font-size: 25px;
+}
+#route {
+  gap: 10px;
+  font-weight: 550;
+  margin-bottom: 14px;
+}
+#route label {
+  font-size: 13px;
+}
+#route input,
+#route select {
+  background: white;
+  font-size: 14px;
+  height: 42px;
+  padding: 9px 11px;
+  border-radius: 10px;
+}
+.segments {
+  display: flex;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--soft);
+}
+.segments button {
+  flex: 1;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.segments button:not(.active) {
+  background: transparent;
+}
+dialog:has(#layers) {
+  width: min(540px, 92vw);
+  padding: 16px;
+}
+dialog:has(#layers) h2 {
+  font-size: 19px;
+}
+dialog:has(#layers) .heading button {
+  display: none;
+}
+dialog:has(#layers) form button[data-do='close'] {
+  justify-self: start;
+}
+.leaflet-popup-content {
+  margin: 24px 14px 14px;
+  font-family: inherit;
+  min-width: 126px;
+}
+.leaflet-popup-content select {
+  font-weight: bold;
+}
+@media (max-width: 760px) {
+  .opened aside {
+    display: flex;
+    position: absolute;
+    inset: 8px;
+    width: auto;
+    max-height: none;
+    border-radius: 18px;
+  }
+  nav button[data-do='closeMenu'] {
+    display: flex;
+  }
+  #panel h2,
+  #panel:has(#route) h2 {
+    font-size: 22px;
+  }
+  #origin {
+    top: 60px;
+  }
+  #clock {
+    top: 60px;
+  }
+}
+@media (max-width: 355px) {
+  nav button {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .tools button {
+    padding: 6px;
+    font-size: 11px;
+  }
+}
+.alert-settings summary {
+  background: var(--soft);
+  padding: 10px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.alert-settings label,
+.alert-settings small,
+.alert-settings button {
+  display: block;
+  margin-top: 10px;
+}
+.alert-tests {
+  display: flex;
+  gap: 7px;
+}
+.alert-tests button {
+  padding: 8px 10px;
+}
+dialog:has(#history) {
+  width: min(540px, 91vw);
+  padding: 16px;
+}
+dialog:has(#history) h2 {
+  font-size: 20px;
+}
+.listing {
+  border: var(--line);
+  margin: 8px 0;
+  border-radius: 17px;
+  padding: 14px;
+}
+.place-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.place-title b {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.place-title .link,
+.listing .link {
+  padding: 0;
+  display: inline;
+  border: 0;
+  text-decoration: underline;
+  font-size: 12px;
+}
+.place-title .bookmark {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: none;
+  min-width: 40px;
+  padding: 4px;
+  font-size: 11px;
+}
+.bookmark[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.visit {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  font-size: 13px;
+  row-gap: 10px;
+  line-height: 1.65;
+  margin: 16px 0;
+}
+.visit dt {
+  color: #666;
+}
+.visit dd {
+  margin: 0;
+  font-weight: 600;
+}
+.listing .place-options {
+  border-top: var(--line);
+  padding-top: 7px;
+}
+.place-options button,
+.place-options .link {
+  margin: 0;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  min-height: 40px;
+}
+.listing summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  margin-top: 13px;
+  padding: 6px 0;
+}
+.listing summary:before {
+  content: '+ ';
+}
+.listing details[open] summary:before {
+  content: '− ';
+}
+#panel [data-do='more'] {
+  border-radius: 24px;
+  margin: 0;
+}
+.place-label {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px #0002;
+  line-height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.place-label:hover,
+.place-label:focus {
+  background: #111;
+  color: white;
+}
+.place-label span:before {
+  content: '○ ';
+  font-size: 10px;
+}
+#place {
+  position: absolute;
+  inset: 48px auto auto 14px;
+  box-shadow: 0 2px 20px #0002;
+  width: min(420px, calc(100% - 28px));
+  z-index: 3;
+  background: white;
+  border: var(--line);
+  border-radius: 21px;
+  max-height: calc(100% - 64px);
+  padding: 15px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#place .place-title b {
+  font-size: 23px;
+}
+#place p {
+  font-size: 13px;
+  color: #555;
+}
+#place .segments {
+  margin-bottom: 12px;
+}
+.detail-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 17px;
+}
+.detail-bar img {
+  width: 44px;
+  margin-left: auto;
+}
+.detail-bar button {
+  padding: 10px 12px;
+}
+@media (max-width: 760px) {
+  #place {
+    inset: auto 6px 6px;
+    width: auto;
+    max-height: 78%;
+  }
+}
+
+.divider {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .divider {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 30px;
+    bottom: 18px;
+    width: 16px;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+  }
+  .divider:hover:after,
+  .divider:focus-visible:after {
+    content: '';
+    display: block;
+    border-radius: 8px;
+    width: 4px;
+    height: 55px;
+    background: #bbb;
+  }
+}
+#workspace:fullscreen {
+  background: white;
+  width: 100vw;
+  height: 100dvh;
+}
+@media (max-width: 1000px) {
+  #chat {
+    width: min(500px, calc(100% - 14px)) !important;
+  }
+}
+#route-choices p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 8px;
+}
+#route-choices button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  align-items: start;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 10px 13px;
+}
+#panel #route-choices small {
+  margin: 0;
+}
+#route-choices a {
+  width: 100%;
+  border: none;
+  text-decoration: underline;
+}

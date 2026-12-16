@@ -1,0 +1,202 @@
+#workspace:has(#chat:not([hidden])) #launcher {
+  display: none;
+}
+#chat {
+  position: relative;
+  inset: auto;
+  width: var(--chat-width, 364px);
+  height: auto;
+  max-height: none;
+  flex: none;
+  z-index: 7;
+}
+#chat .chat-top {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 86px;
+  border-bottom: var(--line);
+  padding: 10px 12px;
+}
+.chat-top img {
+  width: 35px;
+}
+.chat-top button {
+  padding: 6px;
+  min-width: 40px;
+}
+.agent-name {
+  flex: 1;
+}
+.agent-name b {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+.agent-name small:before {
+  content: '';
+  display: inline-block;
+  background: #008646;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.chat-weather {
+  display: flex;
+  border: var(--line);
+  align-items: center;
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+  max-width: 117px;
+  overflow: hidden;
+}
+.chat-weather button {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.chat-weather [data-do='dismissWeather'] {
+  min-width: 28px;
+}
+.chat-weather svg {
+  width: 13px;
+}
+#log {
+  background: white;
+  position: relative;
+  padding: 18px;
+}
+.bubble {
+  border-radius: 15px 15px 15px 5px;
+  margin: 0 0 14px 33px;
+  background: var(--soft);
+  position: relative;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 13px 15px;
+  word-break: keep-all;
+}
+.bubble:not(.mine):before {
+  content: '';
+  position: absolute;
+  background: url(/gati.svg) center/contain no-repeat;
+  left: -34px;
+  top: 4px;
+  width: 27px;
+  height: 27px;
+}
+.bubble.mine {
+  color: white;
+  background: #171717;
+  margin-left: auto;
+  margin-right: 0;
+  max-width: 88%;
+  border-radius: 15px 15px 5px 15px;
+}
+.chat-footer {
+  border-top: var(--line);
+  padding: 12px 14px;
+  overflow: auto;
+  max-height: 46%;
+}
+.prompts {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.prompts button {
+  justify-content: start;
+  border-radius: 22px;
+  background: var(--soft);
+  text-align: left;
+  font-size: 12.5px;
+  padding: 7px 13px;
+}
+#chat #send {
+  padding: 0;
+  border: none;
+  background: white;
+  margin: 0;
+  gap: 5px;
+}
+#chat #send button[type='button'] {
+  background: var(--soft);
+  color: black;
+}
+#chat #send button.listening {
+  color: #c32424;
+}
+#chat #send button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#chat #send svg {
+  width: 18px;
+  height: 18px;
+}
+#chat #send input {
+  border: var(--line);
+  font-size: 14px;
+}
+#chat #send input:focus {
+  outline: 2px solid #555;
+  outline-offset: 2px;
+}
+.chat-shade {
+  display: none;
+}
+@media (min-width: 1001px) and (max-width: 1160px) {
+  #chat {
+    width: 325px;
+  }
+  aside {
+    max-width: 31vw;
+  }
+}
+@media (max-width: 1000px) {
+  #workspace:has(#chat:not([hidden])) .chat-shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: #0007;
+  }
+  #chat {
+    position: fixed;
+    inset: 7px 7px auto auto;
+    width: min(500px, calc(100% - 14px));
+    height: 86dvh;
+  }
+}
+@media (max-width: 370px) {
+  .chat-top img {
+    display: none;
+  }
+  #chat .chat-top {
+    gap: 3px;
+    min-height: 69px;
+    padding: 6px;
+  }
+  .chat-footer {
+    padding: 9px;
+  }
+  .prompts button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 565px) {
+  .prompts {
+    display: flex;
+    overflow: auto;
+  }
+  .prompts button {
+    flex: none;
+  }
+  #chat .chat-top {
+    min-height: 54px;
+    padding: 4px 8px;
+  }
+  .agent-name b {
+    font-size: 15px;
+  }
+}

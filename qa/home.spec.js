@@ -1,0 +1,16 @@
+import {test,expect} from '@playwright/test'
+test('register trip, persist and reopen',async({page:p})=>{
+ await p.goto('/')
+ await p.evaluate(()=>document.fonts.ready)
+ await p.screenshot({path:'screens/home.png'})
+ await p.getByText('출발일과 돌아오는 날').click()
+ await p.getByLabel('출발일',{exact:true}).fill('2027-04-05')
+ await p.getByLabel('귀국일').fill('2027-04-08')
+ await p.getByRole('button',{name:'확인',exact:true}).click()
+ await p.getByText('여행 시작하기').click()
+ await expect(p.locator('#map')).toBeVisible()
+ await p.reload()
+ await expect(p.locator('#map')).toBeVisible()
+ await p.getByText('여행 정보',{exact:true}).click()
+ await expect(p.locator('dialog')).toContainText('2027-04-05')
+})

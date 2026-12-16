@@ -1,0 +1,15 @@
+import {test,expect} from '@playwright/test'
+test('no key guide with directions and saved conversation',async({page:p})=>{
+ await p.goto('/?view=map')
+ await p.getByLabel('가이드 질문').fill('난바 카페 추천')
+ await p.getByLabel('가이드 질문').press('Enter')
+ await expect(p.locator('#chat')).toContainText('아라비야')
+ await p.screenshot({path:'screens/chat.png'})
+ await p.reload()
+ await p.getByText('저와 대화해요!').click()
+ await expect(p.locator('#chat')).toContainText('난바 카페 추천')
+ await p.locator('#chat input').fill('오사카성 가는 법')
+ await p.locator('#chat input').press('Enter')
+ await p.locator('#chat').getByText('길찾기',{exact:true}).last().click()
+ await expect(p.locator('#panel')).toContainText('오사카성')
+})

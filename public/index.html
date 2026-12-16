@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>가티 · 오사카 여행 가이드</title>
+    <link rel="icon" href="/gati.svg" />
+    <link rel="stylesheet" href="/fonts/index.css" />
+    <link rel="stylesheet" href="/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/workspace.css" />
+    <link rel="stylesheet" href="/chat.css" />
+    <link rel="stylesheet" href="/info.css" />
+    <link rel="stylesheet" href="/calendar.css" />
+    <link rel="stylesheet" href="/onboarding.css" />
+    <script defer src="/icons/lucide.min.js"></script>
+    <script defer src="/leaflet/leaflet.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button data-do="home" class="brand">
+        가티 <small>OSAKA</small><i data-lucide="chevron-down"></i>
+      </button>
+      <form id="ask" class="ask">
+        <input
+          name="question"
+          required
+          placeholder="가이드에게 물어보세요. 예) 난바 카페"
+          aria-label="가이드 질문"
+        /><button aria-label="보내기"><i data-lucide="arrow-up"></i></button>
+      </form>
+      <button data-do="alerts" aria-label="여행 알림">
+        <i data-lucide="bell"></i>
+      </button>
+      <button class="outline" data-do="info">
+        <span>🧭</span><b>여행 정보</b></button
+      ><button class="outline" data-do="help">
+        <span>🚨</span><b>긴급 도움</b>
+      </button>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div>
+          <h1>안녕하세요!<br />가티와 함께</h1>
+          오사카 여행을 시작해 볼까요?
+        </div>
+        <img src="/gati.svg" alt="가티" />
+      </section>
+      <div class="row fixed">
+        <i data-lucide="map-pin"></i>
+        <div><small>여행지</small>오사카 (OSAKA)</div>
+      </div>
+      <button class="row" data-do="period">
+        <i data-lucide="calendar-days"></i>
+        <div>
+          <small>여행 기간</small><b id="range">출발일과 돌아오는 날</b>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button class="row" data-do="profile">
+        <i data-lucide="user-round"></i>
+        <div>
+          <small>여행자 정보</small><b id="who">나이 · 연령대 · 성별</b>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <div class="pair">
+        <button data-do="photo" data-value="항공권">
+          <i data-lucide="plane"></i>항공권<small>사진 첨부</small></button
+        ><button data-do="photo" data-value="숙소">
+          <i data-lucide="bed"></i>숙소<small>사진 첨부</small>
+        </button>
+      </div>
+      <button class="primary" data-do="start">
+        여행 시작하기 <i data-lucide="arrow-right"></i>
+      </button>
+      <button data-do="browse">지도로 둘러보기</button>
+    </main>
+    <main id="workspace">
+      <aside>
+        <nav></nav>
+        <section id="panel"></section>
+      </aside>
+      <section class="canvas">
+        <div id="map"></div>
+        <section id="place" aria-label="장소 상세" hidden></section>
+        <div class="tools">
+          <button data-do="menu" aria-label="메뉴">
+            <i data-lucide="menu"></i></button
+          ><button data-do="gps">
+            <i data-lucide="locate-fixed"></i>내 위치</button
+          ><button data-do="center">지도 중심 사용</button
+          ><button data-do="layers" aria-label="지도 레이어">
+            <i data-lucide="layers"></i>
+          </button>
+        </div>
+        <small id="origin">기본 지도 위치 · 난바</small
+        ><button data-do="weather" id="clock"></button>
+        <button data-do="chat" id="launcher">
+          <b>저와 대화해요!</b><img src="/gati.svg" alt="가이드" />
+        </button>
+        <button id="expand" aria-label="지도 확대" data-do="expand">
+          <i data-lucide="maximize"></i>
+        </button>
+      </section>
+      <div class="chat-shade"></div>
+      <section id="chat" hidden></section>
+    </main>
+    <dialog></dialog>
+    <output hidden></output>
+  </body>
+</html>
